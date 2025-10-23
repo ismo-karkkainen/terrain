@@ -123,7 +123,7 @@ static void render_changes(io::RenderChangesIn& Val) {
         return;
     io::RenderChangesIn::changesType scaled;
     scale_changes(scaled, Val.changes(), size, 0.5 * Val.size(), left, right, low, high);
-    std::vector<char> buffer;
+    std::vector<char> buffer(256, 0);
     std::vector<float> row;
     if (left < right)
         row.resize(right - left);

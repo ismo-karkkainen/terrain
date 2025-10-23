@@ -145,7 +145,6 @@ static double redistribute(double Value, const RangeMap Map) {
 #if !defined(UNITTEST)
 
 static int generate(io::GenerateIn& Val) {
-    std::vector<char> output_buffer;
     const double s = 1.0 / static_cast<double>(std::mt19937_64::max());
     std::vector<double> change(4, 0.0);
     try {
@@ -192,6 +191,7 @@ static int generate(io::GenerateIn& Val) {
     RangeMap offset_map = histogram2rangemap(Val.offset_histogram());
     normalize_histogram(Val.radius_histogram());
     RangeMap radius_map = histogram2rangemap(Val.radius_histogram());
+    std::vector<char> output_buffer(256, 0);
     std::cout << "{\"changes\":[";
     for (std::uint32_t k = 0; k < Val.count(); ++k) {
         for (auto& v : change)

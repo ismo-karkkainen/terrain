@@ -99,7 +99,6 @@ static void create_output(io::HeightField2ModelOut& Out,
 #if !defined(UNITTEST)
 
 static int model(io::HeightField2ModelIn& Val) {
-    std::vector<char> output_buffer;
     if (Val.heightfield().size() < 2) {
         std::cerr << "Height field has less than 2 rows." << std::endl;
         return 1;
@@ -116,6 +115,7 @@ static int model(io::HeightField2ModelIn& Val) {
         Val.range() = max - min;
     io::HeightField2ModelOut out;
     create_output(out, Val, min, max);
+    std::vector<char> output_buffer(256, 0);
     Write(std::cout, out, output_buffer);
     std::cout << std::endl;
     return 0;

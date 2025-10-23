@@ -75,7 +75,7 @@ static void coordinates(
 #if !defined(UNITTEST)
 
 static int texcoord(io::HeightField2TextureIn& Val) {
-    std::vector<char> output_buffer;
+    std::vector<char> output_buffer(256, 0);
     io::HeightField2TextureOut out;
     texture(out, Val);
     coordinates(out, Val);

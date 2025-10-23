@@ -49,7 +49,7 @@ static void color_map(
 #if !defined(UNITTEST)
 
 static int color(io::HeightField2ColorIn& Val) {
-    std::vector<char> output_buffer;
+    std::vector<char> output_buffer(256, 0);
     io::HeightField2ColorOut out;
     color_map(out, Val);
     Write(std::cout, out, output_buffer);

@@ -47,7 +47,7 @@ static void render_changes(io::RenderChangesIn& Val) {
     if (high <= low)
         return;
     scale_changes(Val.changes(), size, 0.5 * Val.size());
-    std::vector<char> buffer;
+    std::vector<char> buffer(256, 0);
     std::vector<float> row;
     if (left < right)
         row.resize(right - left);

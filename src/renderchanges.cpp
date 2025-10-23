@@ -168,7 +168,7 @@ static void render_changes(io::RenderChangesIn& Val) {
     std::vector<ScaledChange> scaled;
     scale_changes(scaled, Val.changes(), size, 0.5 * Val.size(), change_scale,
         left, right, low, high);
-    std::vector<char> buffer;
+    std::vector<char> buffer(256, 0);
     std::vector<std::int64_t> deltas(size + 1, 0);
     std::vector<float> row;
     if (left < right)
